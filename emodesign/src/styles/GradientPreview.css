@@ -1,0 +1,79 @@
+
+.gradient-preview {
+  width: 100%;
+  min-height: 400px; /* Bigger preview area */
+  max-height: 600px; /* Prevents it from being too large */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background-size: 400% 400%; /* For animation */
+  transition: all 0.3s ease;
+}
+
+.gradient-preview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+.animation-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: bold;
+  background: rgba(0,0,0,0.6);
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  z-index: 2;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(2px);
+}
+
+/* Animation keyframes */
+@keyframes ease {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes linear {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes ease-in {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes ease-out {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes ease-in-out {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .gradient-preview {
+    min-height: 300px;
+    max-height: 500px;
+  }
+}

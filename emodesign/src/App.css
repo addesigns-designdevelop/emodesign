@@ -1,0 +1,131 @@
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%; /* For rem scaling */
+}
+
+
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+footer {
+  margin-top: auto;
+
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(134deg, #fcd6ff 0%, #fcfaff 100%);
+}
+
+main {
+  flex-grow: 1;
+  padding: 2rem;
+}
+
+@font-face {
+  font-family: 'Blob And Happy';
+  src: url('../public/fonts/Blob And Happy.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* === DARK MODE TEXT VISIBILITY FIX === */
+
+/* 1. Set default light text for dark mode */
+body.dark-mode {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+/* 2. Force all common text elements to be visible */
+body.dark-mode p,
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
+body.dark-mode h4, body.dark-mode h5, body.dark-mode h6,
+body.dark-mode span, body.dark-mode li, body.dark-mode label,
+body.dark-mode small, body.dark-mode a {
+  color: #f1f5f9;
+}
+
+/* 3. Fix specific sections that might still be dark */
+body.dark-mode .about-text p,
+body.dark-mode .tech-stack,
+body.dark-mode .feature-card p,
+body.dark-mode .gradient-info p,
+body.dark-mode .saved-container p,
+body.dark-mode .gallery-card p {
+  color: #cbd5e1;
+}
+
+/* 4. Navbar & Footer */
+body.dark-mode nav,
+body.dark-mode .navbar,
+body.dark-mode .nav-menu a {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+body.dark-mode footer,
+body.dark-mode .site-footer {
+  background: #020617;
+  color: #cbd5e1;
+}
+
+body.dark-mode .footer-links a {
+  color: #94a3b8;
+}
+
+/* 5. Cards & Containers */
+body.dark-mode .feature-card,
+body.dark-mode .gradient-card,
+body.dark-mode .about-container,
+body.dark-mode .saved-container,
+body.dark-mode .generator-container {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #334155;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+body.dark-mode .intro-section {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+body.dark-mode .primary-btn {
+  background: #eaff01;
+  color: #0f172a;
+}
+
+body.dark-mode .secondary-btn {
+  border-color: #60a5fa;
+  color: #60a5fa;
+}
+body.dark-mode .secondary-btn:hover {
+  background: #60a5fa;
+  color: #0f172a;
+}

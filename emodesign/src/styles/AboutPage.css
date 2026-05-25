@@ -1,0 +1,342 @@
+/* === BASE LAYOUT === */
+.about-page {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-container {
+  flex: 1;
+}
+
+.about-container h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2rem;
+  color: #1A1836;
+  font-family: 'Blob And Happy', cursive;
+  font-weight: lighter;
+}
+
+.about-container h1 span {
+  color: #e10000;
+  font-family: 'Humanst521 Lt BT', sans-serif;
+}
+
+/* === CONTENT GRID - BALANCED === */
+.about-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  margin-bottom: 50px;
+  align-items: start;
+}
+
+.about-text p {
+  line-height: 1.7;
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+  color: inherit;
+}
+
+/* === TECH STACK - COMPACT & EXPANDABLE === */
+.tech-stack {
+  padding: 25px 30px;
+  margin-top: 30px; /* ✅ Fixed: was 200px! */
+  background: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  max-width: 100%;
+}
+
+.tech-stack h2 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tech-stack ul {
+  display: flex;
+  flex-wrap: wrap; /* ✅ Allows unlimited items */
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tech-stack li {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #34495e;
+  padding-left: 20px;
+  position: relative;
+  white-space: nowrap;
+}
+
+.tech-stack li::before {
+  content: "•";
+  color: #34495e;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  font-size: 1.2rem;
+}
+
+/* === PROFILE IMAGE - CENTERED === */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.profile-image {
+  border-radius: 12px;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* === FEATURE CARDS - YOUR ORIGINAL COLORS === */
+.features-section {
+  margin-top: 40px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.feature-item-a,
+.feature-item-b,
+.feature-item-c,
+.feature-item-d {
+  padding: 25px;
+  border-radius: 8px;
+  text-align: left;
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 🔴 Card A */
+.feature-item-a {
+  background: #ab2a44;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.6);
+}
+.feature-item-a:hover {
+  transform: translateY(-5px);
+  background-color: #fe5d7d;
+}
+.feature-item-a h3 {
+  color: wheat;
+  margin-bottom: 15px;
+}
+.feature-item-a p {
+  color: white;
+  margin-top: -15px;
+  font-size: 0.95rem;
+}
+
+/* 🟣 Card B */
+.feature-item-b {
+  background: #622347;
+  box-shadow: 0 4px 10px rgba(243, 241, 121, 0.984);
+}
+.feature-item-b:hover {
+  transform: translateY(-5px);
+  background-color: #b8036a;
+}
+.feature-item-b h3 {
+  color: rgb(193, 255, 48);
+  margin-bottom: 15px;
+}
+.feature-item-b p {
+  color: white;
+  margin-top: -15px;
+  font-size: 0.95rem;
+}
+
+/* 🟣 Card C */
+.feature-item-c {
+  background: #42164B;
+  box-shadow: 0 4px 10px rgb(234, 248, 38);
+}
+.feature-item-c:hover {
+  transform: translateY(-5px);
+  background-color: #790590;
+}
+.feature-item-c h3 {
+  color: rgb(0, 200, 255);
+  margin-bottom: 15px;
+}
+.feature-item-c p {
+  color: white;
+  margin-top: -15px;
+  font-size: 0.95rem;
+}
+
+/* 🔵 Card D */
+.feature-item-d {
+  background: #1A1836;
+  box-shadow: 0 4px 10px rgba(161, 183, 242, 0.998);
+}
+.feature-item-d:hover {
+  transform: translateY(-5px);
+  background-color: #1206bb;
+}
+.feature-item-d h3 {
+  color: rgb(242, 249, 16);
+  margin-bottom: 15px;
+}
+.feature-item-d p {
+  color: white;
+  margin-top: -15px;
+  font-size: 0.95rem;
+}
+
+/* === DARK MODE === */
+body.dark-mode .about-page {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+body.dark-mode .about-container h1 {
+  color: #f1f5f9;
+}
+
+body.dark-mode .about-container h1 span {
+  color: #ff6b6b;
+}
+
+body.dark-mode .about-text p {
+  color: #cbd5e1;
+}
+
+body.dark-mode .tech-stack {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+body.dark-mode .tech-stack h2 {
+  color: #f8fafc;
+}
+
+body.dark-mode .tech-stack li {
+  color: #e2e8f0;
+}
+
+body.dark-mode .tech-stack li::before {
+  color: #94a3b8;
+}
+
+body.dark-mode .profile-image {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 768px) {
+  .about-page {
+    padding: 30px 15px;
+  }
+  
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .profile-container {
+    order: -1; /* Image on top on mobile */
+  }
+  
+  .profile-image {
+    max-width: 280px;
+  }
+  
+  .tech-stack {
+    margin-top: 20px;
+    padding: 20px;
+  }
+  
+  .tech-stack h2 {
+    font-size: 1.3rem;
+  }
+  
+  .tech-stack ul {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .tech-stack li {
+    font-size: 0.95rem;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .feature-item-a p,
+  .feature-item-b p,
+  .feature-item-c p,
+  .feature-item-d p {
+    margin-top: -10px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-container h1 {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+  }
+  
+  .about-text p {
+    font-size: 1rem;
+  }
+  
+  .tech-stack {
+    padding: 18px;
+  }
+  
+  .tech-stack li {
+    font-size: 0.9rem;
+    padding-left: 18px;
+  }
+  
+  .tech-stack li::before {
+    font-size: 1rem;
+  }
+}
+
+
+/* === FIX DARK MODE BACKGROUND === */
+body.dark-mode .about-page {
+  background: transparent !important;
+}
+
+body.dark-mode .about-container {
+  background: transparent !important;
+}
+
+/* Remove any dark backgrounds from sections */
+body.dark-mode .about-content,
+body.dark-mode .tech-stack,
+body.dark-mode .features-section {
+  background: transparent !important;
+}
+
+/* Keep text visible */
+body.dark-mode .about-text p {
+  color: #cbd5e1;
+}
+
+body.dark-mode .tech-stack {
+  background: #1e293b !important; 
+}

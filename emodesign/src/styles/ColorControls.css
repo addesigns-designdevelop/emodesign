@@ -1,0 +1,53 @@
+/* src/styles/ColorControls.css */
+.color-controls {
+  margin-top: 1.5rem;
+}
+
+.color-controls h2 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.color-stop {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.color-stop label {
+  margin: 0;
+  font-weight: 500;
+  min-width: 70px;
+}
+
+.color-stop input[type="color"] {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.color-stop span {
+  font-size: 0.8rem;
+  color: #666;
+  flex: 1;
+  word-break: break-all;
+}
+
+.remove-color-button {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background 0.2s;
+}
+
+.remove-color-button:hover {
+  background: #c82333;
+}

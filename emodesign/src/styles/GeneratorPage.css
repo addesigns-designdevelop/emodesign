@@ -1,0 +1,670 @@
+
+.generator-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.generator-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+}
+
+.generator-header h1 {
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+.generator-header p {
+  color: #666;
+  margin: 0;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: minmax(250px, 300px) 1fr;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.controls-column {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  min-height: 400px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.presets-section {
+  margin-bottom: 1.5rem;
+}
+
+.presets-section h2 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.preset-button {
+  padding: 1rem;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+
+.preset-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.gradient-controls {
+  margin-bottom: 1.5rem;
+}
+
+.control-group {
+  margin-bottom: 1.5rem;
+}
+
+.control-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.control-group select,
+.control-group input[type="number"],
+.control-group input[type="range"] {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Fixed slider appearance with cross-browser compatibility */
+.control-group input[type="range"] {
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #ddd;
+  border-radius: 3px;
+}
+
+/* WebKit browsers (Chrome, Safari, Edge) */
+.control-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #667eea;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Firefox */
+.control-group input[type="range"]::-moz-range-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #667eea;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* IE/Edge */
+.control-group input[type="range"]::-ms-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #667eea;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.toggle-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toggle-button {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle-button.active {
+  background: #28a745;
+}
+
+.toggle-button:hover {
+  opacity: 0.9;
+}
+
+.add-stop-button,
+.reset-button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  transition: background 0.2s;
+}
+
+.add-stop-button:hover,
+.reset-button:hover {
+  background: #0056b3;
+}
+
+.reset-button {
+  background: #dc3545;
+}
+
+.reset-button:hover {
+  background: #c82333;
+}
+
+.accessibility-info {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #ffc107;
+}
+
+.accessibility-info h3 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.accessibility-info p {
+  margin: 0.5rem 0;
+  color: #666;
+}
+
+.accessible {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.not-accessible {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.preview-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 400px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+
+.gradient-preview-container {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  min-height: 300px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.gradient-preview-container h2 {
+  margin: 0 0 1rem 0;
+  color: #333;
+}
+
+.designer-tools-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+  flex-shrink: 0;
+}
+
+.designer-tools-section h2 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.code-container {
+  margin-bottom: 1.5rem;
+}
+
+.code-container h3 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.code-display {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #2d3748;
+  padding: 1rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+
+.code-block {
+  flex: 1;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.copy-button {
+  background: #4a5568;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.copy-button:hover {
+  background: #2d3748;
+}
+
+/* Color Palette Section */
+.palette-section {
+  margin-top: 1.5rem;
+}
+
+.palette-section h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.palette-display {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #2d3748;
+  padding: 1rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+
+.palette-colors {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.palette-color {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.palette-color span {
+  font-size: 0.7rem;
+  color: white;
+  text-shadow: 0 0 2px black;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.palette-color:hover span {
+  opacity: 1;
+}
+
+
+/* Export section styling */
+.export-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e1e5e9;
+}
+
+.export-section h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.export-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.export-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s;
+  min-width: 100px;
+}
+
+.export-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* PNG Export Button */
+.png-export {
+  background: linear-gradient(135deg, #667eea 0%, #140127 100%);
+  color: white;
+}
+
+/* JPEG Export Button */
+.jpeg-export {
+  background: linear-gradient(135deg, #cd0910 0%, #56023b 100%);
+  color: white;
+}
+
+/* SVG Export Button */
+.svg-export {
+  background: linear-gradient(135deg, #81048f 0%, #bd0e25 100%);
+  color: white;
+}
+
+/* CSS Export Button */
+.css-export {
+  background: linear-gradient(135deg, #01223f 0%, #00191b 100%);
+  color: white;
+}
+
+/* JSON Export Button */
+.json-export {
+  background: linear-gradient(135deg, #43e97b 0%, #011a15 100%);
+  color: white;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .generator-container {
+    padding: 1rem;
+  }
+  
+  .presets-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .code-display {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+  
+  .generator-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .controls-column,
+  .preview-column {
+    min-height: 300px;
+    max-height: 500px;
+  }
+}
+
+/* === EXPORT PANEL === */
+.export-panel {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+}
+
+.export-panel h2 {
+  font-size: 1.75rem;
+  color: #222;
+  margin-bottom: 0.75rem;
+}
+
+.export-panel p {
+  color: #666;
+  max-width: 600px;
+  margin-bottom: 1.5rem;
+}
+
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+}
+
+.export-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.export-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border-color: #c0c0c0;
+}
+
+.export-icon {
+  font-size: 2rem;
+}
+
+.export-label {
+  font-weight: 600;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.export-card small {
+  font-size: 0.85rem;
+  color: #777;
+  display: block;
+}
+
+/* Color-specific backgrounds (optional but nice) */
+.export-card.png { border-top: 4px solid #4caf50; }
+.export-card.jpeg { border-top: 4px solid #ff9800; }
+.export-card.svg { border-top: 4px solid #6f42c1; }
+.export-card.css { border-top: 4px solid #0d6efd; }
+.export-card.json { border-top: 4px solid #9c27b0; }
+
+
+/* === GENERATOR PAGE: COMPLETE DARK MODE FIX === */
+
+/* 1. Main Container & Backgrounds */
+body.dark-mode .generator-container {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+body.dark-mode .controls-column,
+body.dark-mode .preview-column,
+body.dark-mode .designer-tools-section,
+body.dark-mode .code-container,
+body.dark-mode .palette-section,
+body.dark-mode .export-panel,
+body.dark-mode .accessibility-info {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+/* 2. Text & Labels */
+body.dark-mode .generator-container h1,
+body.dark-mode .generator-container h2,
+body.dark-mode .generator-container h3,
+body.dark-mode .generator-container p,
+body.dark-mode .generator-container label,
+body.dark-mode .generator-container small {
+  color: #f1f5f9;
+}
+
+body.dark-mode .generator-container p,
+body.dark-mode .generator-container small {
+  color: #cbd5e1;
+}
+
+/* 3. Inputs, Selects & Dropdowns */
+body.dark-mode .generator-container input,
+body.dark-mode .generator-container select,
+body.dark-mode .generator-container textarea {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+
+body.dark-mode .generator-container select option {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+/* 4. Sliders */
+body.dark-mode input[type="range"] {
+  background: #334155;
+  height: 6px;
+  border-radius: 3px;
+}
+body.dark-mode input[type="range"]::-webkit-slider-thumb {
+  background: #60a5fa;
+  border: 2px solid #0f172a;
+}
+
+/* 5. Code Blocks & Variables */
+body.dark-mode .code-display,
+body.dark-mode .code-block {
+  background: #0f172a;
+  color: #a5f3fc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.8rem;
+  font-family: 'Fira Code', monospace;
+}
+
+/* 6. Color Palette Section */
+body.dark-mode .palette-display {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 1rem;
+}
+body.dark-mode .palette-colors span {
+  color: #f1f5f9;
+  background: rgba(0,0,0,0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* 7. Export Cards */
+body.dark-mode .export-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #f1f5f9;
+}
+body.dark-mode .export-card:hover {
+  background: #334155;
+  border-color: #475569;
+  transform: translateY(-4px);
+}
+body.dark-mode .export-card small {
+  color: #94a3b8;
+}
+
+/* 8. Action Buttons */
+body.dark-mode .add-stop-button,
+body.dark-mode .reset-button,
+body.dark-mode .copy-button {
+  background: #334155;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+}
+body.dark-mode .add-stop-button:hover,
+body.dark-mode .reset-button:hover,
+body.dark-mode .copy-button:hover {
+  background: #475569;
+}
+
+/* 9. Preset Mood Buttons */
+body.dark-mode .preset-button {
+  border: 1px solid #334155;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+}
+
+/* 10. Preview Box */
+body.dark-mode .gradient-preview-container {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 1rem;
+}
+body.dark-mode .gradient-preview-container h2 {
+  color: #f1f5f9;
+}
