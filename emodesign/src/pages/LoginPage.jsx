@@ -1,7 +1,8 @@
 // src/pages/LoginPage.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { login } from '../services/api'; // ✅ Import the login function
+import { login } from '../services/api'; 
+import { Link } from 'react-router-dom'; 
 import '../styles/LoginPage.css';
 
 const LoginPage = () => {
@@ -60,6 +61,12 @@ const LoginPage = () => {
               placeholder="Enter your password"
               required
             />
+
+            <p style={{textAlign:'right', marginTop:'0.5rem', fontSize:'0.9rem'}}>
+            <Link to="/forgot-password" style={{color:'#007bff', textDecoration:'none'}}>
+             Forgot Password?
+            </Link>
+            </p>
           </div>
 
           <button 

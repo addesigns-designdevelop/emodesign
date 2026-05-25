@@ -1,15 +1,21 @@
-// src/pages/RegisterPage.jsx
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
+import '../styles/RegisterPage.css';
 
 const RegisterPage = () => {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [email, setEmail] = useState('');
+  const [formData, setFormData] = useState({
+    username: '',
+    password: '',
+    email: ''
+  });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -17,13 +23,7 @@ const RegisterPage = () => {
     setError('');
 
     try {
-      // ✅ Call your Django registration endpoint
-      await axios.post('http://127.0.0.1:8000/api/auth/register/', {
-        username,
-        password,
-        email
-      });
-
+      await axios.post('http://127.0.0.1:8000/api/auth/register/', formData);
       alert('Registration successful! Please log in.');
       navigate('/login');
     } catch (error) {
@@ -36,101 +36,61 @@ const RegisterPage = () => {
   };
 
   return (
-    <div style={{
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      minHeight: '100vh',
-      backgroundColor: '#f5f5f5'
-    }}>
-      <div style={{
-        backgroundColor: 'white',
-        padding: '2rem',
-        borderRadius: '8px',
-        boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
-        width: '100%',
-        maxWidth: '400px'
-      }}>
-        <h2 style={{textAlign: 'center', marginBottom: '1.5rem'}}>Create Account</h2>
+    <div className="register-container">
+      <div className="register-card">
+        <h2>Create Account</h2>
         
-        {error && (
-          <div style={{
-            backgroundColor: '#fee',
-            color: '#c33',
-            padding: '0.5rem',
-            borderRadius: '4px',
-            marginBottom: '1rem'
-          }}>
-            {error}
-          </div>
-        )}
+        {error && <div className="error-message">{error}</div>}
         
-        <form onSubmit={handleRegister}>
-          <div style={{marginBottom: '1rem'}}>
+        <form onSubmit={handleRegister} className="register-form">
+          <div className="form-group">
+            <label htmlFor="username">Username</label>
             <input
               type="text"
-              placeholder="Username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
- style={{
-                width: '100%',
-                padding: '0.5rem',
-                border: '1px solid #ddd',
-                borderRadius: '4px'
-              }}
+              id="username"
+              name="username"
+              placeholder="Enter username"
+              value={formData.username}
+              onChange={handleChange}
+              className="form-input"
+              required
             />
           </div>
           
-          <div style={{marginBottom: '1rem'}}>
+          <div className="form-group">
+            <label htmlFor="email">Email (optional)</label>
             <input
               type="email"
-              placeholder="Email (optional)"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '0.5rem',
-                border: '1px solid #ddd',
-                borderRadius: '4px'
-              }}
+              id="email"
+              name="email"
+              placeholder="Enter email"
+              value={formData.email}
+              onChange={handleChange}
+              className="form-input"
             />
           </div>
           
-          <div style={{marginBottom: '1rem'}}>
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
             <input
               type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              id="password"
+              name="password"
+              placeholder="Enter password"
+              value={formData.password}
+              onChange={handleChange}
+              className="form-input"
               required
-              style={{
-                width: '100%',
-                padding: '0.5rem',
-                border: '1px solid #ddd',
-                borderRadius: '4px'
-              }}
             />
           </div>
           
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              width: '100%',
-              padding: '0.75rem',
-              backgroundColor: '#28a745',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: loading ? 'not-allowed' : 'pointer'
-            }}
-          >
+          <button type="submit" className="register-btn" disabled={loading}>
             {loading ? 'Creating Account...' : 'Register'}
           </button>
         </form>
         
-        <p style={{textAlign: 'center', marginTop: '1rem', fontSize: '0.9rem', color: '#666'}}>
-          Already have an account? <a href="/login">Login here</a>
+        <p className="register-footer">
+          Already have an account? <Link to="/login">Login here</Link>
         </p>
       </div>
     </div>
